@@ -1,0 +1,45 @@
+﻿{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Alpoge-Buckmaster NS certificate",
+  "type": "object",
+  "required": [
+    "residual_norm", "residual_threshold",
+    "decay_at_infinity", "gradient_decay",
+    "cells", "layer_decomposition",
+    "multiplier_density", "contraction_ratio",
+    "fixed_point_ball", "weak_topology_closure",
+    "symmetries"
+  ],
+  "properties": {
+    "residual_norm":      {"type": "string"},
+    "residual_threshold": {"type": "string"},
+    "decay_at_infinity":  {"type": "string"},
+    "gradient_decay":     {"type": "string"},
+    "cells": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["lower", "value", "upper"],
+        "properties": {
+          "lower": {"type": "string"},
+          "value": {"type": "string"},
+          "upper": {"type": "string"}
+        }
+      }
+    },
+    "layer_decomposition": {"type": "object"},
+    "multiplier_density":  {"type": "string"},
+    "contraction_ratio":   {"type": "string"},
+    "fixed_point_ball":    {"type": "object"},
+    "weak_topology_closure": {"type": "object"},
+    "symmetries": {
+      "type": "object",
+      "required": ["rot_y3", "rot_y1", "period"],
+      "properties": {
+        "rot_y3": {"type": "string"},
+        "rot_y1": {"type": "string"},
+        "period": {"type": "string"}
+      }
+    }
+  }
+}

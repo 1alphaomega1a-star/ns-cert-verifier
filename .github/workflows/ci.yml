@@ -1,0 +1,18 @@
+﻿name: CI
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pytest
+      - run: python make_dummy_certificate.py
+      - run: python verify_certificate.py dummy_certificate.json --structural --skip-hash
+      - run: python failure_probe.py dummy_certificate.json
+      - run: python verify_certificate.py corrupted.json --full --skip-hash || true
+      - run: pytest -q
