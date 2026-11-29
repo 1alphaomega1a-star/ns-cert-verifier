@@ -1,0 +1,26 @@
+﻿# PDFs and extracted text from the paper
+paper.pdf
+Appendix_B.txt
+Appendix_B_fixed.txt
+
+# Python cache
+__pycache__/
+*.pyc
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+# Generated test files
+dummy_certificate.json
+corrupted.json
+
+# One-off patching scripts (not part of deliverable)
+fix_eq.py
+patch_iv.py
+
+# Compiled PDF (regenerate from .tex)
+ns_cert_verifier.pdf
